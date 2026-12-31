@@ -1,0 +1,34 @@
+{
+  "appId": "com.luachsport.dafdaf",
+  "appName": "דפדף",
+  "webDir": "www",
+  "backgroundColor": "#F4F7FB",
+  "android": {
+    "backgroundColor": "#F4F7FB",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_dafdaf",
+      "iconColor": "#123E94"
+    },
+    "StatusBar": {
+      "backgroundColor": "#F4F7FB",
+      "style": "LIGHT",
+      "overlaysWebView": false
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "updateUrl": "",
+      "channelUrl": "",
+      "allowModifyUrl": false,
+      "appReadyTimeout": 15000,
+      "autoDeleteFailed": true,
+      "autoDeletePrevious": true,
+      "resetWhenUpdate": true,
+      "shakeMenu": false,
+      "disableJSLogging": true
+    }
+  }
+}
