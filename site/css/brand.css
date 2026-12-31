@@ -1,0 +1,57 @@
+/* דפדף: colours and font on top of the shared Itzko kit (blue and gold, the same as the app, www/css/base.css). */
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 700; font-display: swap; src: url('../fonts/frank-ruhl-libre-hebrew-700-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 700; font-display: swap; src: url('../fonts/frank-ruhl-libre-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 900; font-display: swap; src: url('../fonts/frank-ruhl-libre-hebrew-900-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 900; font-display: swap; src: url('../fonts/frank-ruhl-libre-latin-900-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-500-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 700; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 700; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+:root {
+  --primary: #123E94;
+  --primary-text: #17489F;
+  --primary-soft: #E3EAF8;
+  --on-primary: #FFFFFF;
+  --hero: #123E94;
+  --hero-ink: #FFFFFF;
+  --hero-muted: #D6E0F5;
+  --hero-btn-ink: #123E94;
+  --maker-accent: #8A6408;
+  --credit-accent: #E3B341;
+  --credit-mono: #123E94;
+  --credit-mono-ink: #E3B341;
+  --credit-glow: rgba(227, 179, 65, 0.25);
+  --shadow: 0 18px 40px -18px rgba(23, 58, 122, 0.45);
+  --font: 'IBM Plex Sans Hebrew', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+}
+.key.gold { background: #FBF1D8; color: #8A6408; border-color: #E3B341; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --primary: #8DB0FF; --primary-text: #A9C3FF; --primary-soft: #1C2A4A; --on-primary: #0B1428; --hero: #1B4DAE; --hero-muted: #C8D4EE; --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+  :root:not([data-theme="light"]) .key.gold { background: #33290F; color: #F0C55A; }
+}
+:root[data-theme="dark"] { --primary: #8DB0FF; --primary-text: #A9C3FF; --primary-soft: #1C2A4A; --on-primary: #0B1428; --hero: #1B4DAE; --hero-muted: #C8D4EE; --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+:root[data-theme="dark"] .key.gold { background: #33290F; color: #F0C55A; }
+
+/* iPhone: the button under "download for Android", and the install section with the QR code (small, next to
+   the button on a computer; hidden on a phone, where the button itself opens the app). */
+.iphone-cta { align-self: flex-start; }
+.btn.primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); }
+.iphone-open { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px clamp(18px, 3vw, 28px); }
+.iphone-open-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.iphone-open-text p { color: var(--muted); font-size: 15px; margin: 0; }
+.iphone-open .link-line { font-weight: 700; color: var(--primary-text); font-size: 15px; }
+.qr-box { background: #FFFFFF; border-radius: 18px; padding: 8px; width: 150px; box-shadow: 0 0 0 1px var(--line); }
+.qr-code { display: block; width: 100%; height: auto; }
+.steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.iphone-diff { margin: 0; padding: 0 20px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); }
+.iphone-diff b { color: var(--ink); }
+@media (max-width: 560px) {
+  .iphone-open { grid-template-columns: minmax(0, 1fr); }
+  .qr-box { display: none; }
+  .steps.four { grid-template-columns: minmax(0, 1fr); }
+}
+h1, h2, .hero h1 { font-family: 'Frank Ruhl Libre', var(--font); font-weight: 900; }
