@@ -1,0 +1,132 @@
+/* דפדף – fonts, colours (light and dark), resets */
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 700; font-display: swap; src: url('../fonts/frank-ruhl-libre-hebrew-700-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 700; font-display: swap; src: url('../fonts/frank-ruhl-libre-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 900; font-display: swap; src: url('../fonts/frank-ruhl-libre-hebrew-900-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'Frank Ruhl Libre'; font-weight: 900; font-display: swap; src: url('../fonts/frank-ruhl-libre-latin-900-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-500-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 700; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-hebrew-700-normal.woff2') format('woff2'); unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: 'IBM Plex Sans Hebrew'; font-weight: 700; font-display: swap; src: url('../fonts/ibm-plex-sans-hebrew-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2013-2026, U+2190-2193, U+2212; }
+
+:root {
+  --bg: #F4F7FB;
+  --surface: #FFFFFF;
+  --inset: #E8ECF4;
+  --line: #E0E5EF;
+  --line-soft: #EDF0F6;
+  --line-strong: #C5CDDC;
+  --ink: #121A2E;
+  --ink-2: #27324A;
+  --muted: #56617A;
+  --faint: #8A93A8;
+  --primary: #123E94;
+  --primary-press: #0E3178;
+  --primary-text: #17489F;
+  --primary-soft: #E3EAF8;
+  --on-primary: #FFFFFF;
+  --gold: #C9971F;
+  --gold-strong: #E3B341;
+  --gold-text: #8A6408;
+  --gold-soft: #FBF1D8;
+  --hero: #123E94;
+  --hero-2: #0F2C61;
+  --on-hero: #FFFFFF;
+  --chip-dark: #123E94;
+  --chip-dark-ink: #FFFFFF;
+  --green-text: #1D7A45;
+  --green-soft: #E2F3E7;
+  --red-text: #B3261E;
+  --red-soft: #FDECEA;
+  --red-line: #F3C9C2;
+  --warn-text: #9A5B00;
+  --warn-soft: #FFF0D6;
+  --mark: #FBE7B5;
+  --track: #8A93A8;
+  --shadow-card: 0 1px 2px rgba(18, 26, 46, 0.05);
+  --backdrop: rgba(10, 16, 32, 0.45);
+  --nav-h: 72px;
+  --display: 'Frank Ruhl Libre', serif;
+  --l0: #FFFFFF; --l0i: #121A2E; --l0b: #B9C8DE;
+  --l1: #BBD3F5; --l1i: #0F1E3D;
+  --l2: #6FA3EA; --l2i: #0F1E3D;
+  --l3: #2360C4; --l3i: #FFFFFF;
+  --done: #123E94;
+  --siyum: #F0B429;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0B1428;
+  --surface: #161D2E;
+  --inset: #212A3E;
+  --line: #263049;
+  --line-soft: #1F2840;
+  --line-strong: #36415C;
+  --ink: #EEF1F7;
+  --ink-2: #D3D9E6;
+  --muted: #A0AAC0;
+  --faint: #7A849C;
+  --primary: #8DB0FF;
+  --primary-press: #7A9FF2;
+  --primary-text: #A9C3FF;
+  --primary-soft: #1C2A4A;
+  --on-primary: #0B1428;
+  --gold: #E3B341;
+  --gold-strong: #F0C55A;
+  --gold-text: #F0C55A;
+  --gold-soft: #33290F;
+  --hero: #1A3266;
+  --hero-2: #142955;
+  --on-hero: #FFFFFF;
+  --chip-dark: #8DB0FF;
+  --chip-dark-ink: #0B1428;
+  --green-text: #6FD08E;
+  --green-soft: #15301F;
+  --red-text: #FF8A80;
+  --red-soft: #3A1A17;
+  --red-line: #5A2A24;
+  --warn-text: #F5C451;
+  --warn-soft: #3A2E12;
+  --mark: #4A3A12;
+  --track: #56617A;
+  --shadow-card: none;
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --l0: #161D2E; --l0i: #D3D9E6; --l0b: #36415C;
+  --l1: #274673; --l1i: #FFFFFF;
+  --l2: #3F79CC; --l2i: #FFFFFF;
+  --l3: #9DC2FF; --l3i: #0B1428;
+  --done: #1B4DAE;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Hebrew', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--primary-text); text-decoration: none; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+svg.i.sm { width: 18px; height: 18px; }
+svg.i.xs { width: 14px; height: 14px; }
+svg.i.lg { width: 28px; height: 28px; }
+svg.i.fill { fill: currentColor; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 2px; }
+mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

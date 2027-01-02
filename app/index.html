@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F7FB">
+<meta name="description" content="דפדף – כל הש״ס בטבלה אחת. מעקב לימוד: כל המסכתות והדפים, כמה פעמים למדתי, הערות, יעד, תזכורות וסיכומים.">
+<title>דפדף</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="דפדף">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('dafdaf.theme') || 'system';
+      if (t === 'system') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/chips.css">
+<link rel="stylesheet" href="css/lists.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/sheets.css">
+<link rel="stylesheet" href="css/shas.css">
+<link rel="stylesheet" href="css/misc.css">
+</head>
+<body>
+<div id="app">
+  <main id="screen" tabindex="-1"></main>
+</div>
+<nav id="tabs" aria-label="ניווט ראשי">
+  <div class="inner">
+    <button type="button" data-action="tab" data-tab="home" aria-current="page">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span>
+      בית
+    </button>
+    <button type="button" data-action="tab" data-tab="shas">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>
+      הש״ס
+    </button>
+    <button type="button" data-action="tab" data-tab="notes">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      הערות
+    </button>
+    <button type="button" data-action="tab" data-tab="stats">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg></span>
+      נתונים
+    </button>
+    <button type="button" data-action="tab" data-tab="settings">
+      <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
+      הגדרות
+    </button>
+  </div>
+</nav>
+<div id="sheet-root"></div>
+<div id="toast-root" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json,.json,text/plain" hidden>
+<script src="cap-runtime.js"></script>
+<script src="js/version.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/core/registry.js"></script>
+<script src="js/core/helpers.js"></script>
+<script src="js/core/dates.js"></script>
+<script src="js/core/hebrew.js"></script>
+<script src="js/core/shas.js"></script>
+<script src="js/core/icons.js"></script>
+<script src="js/core/native.js"></script>
+<script src="js/core/http.js"></script>
+<script src="js/core/network.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/device.js"></script>
+<script src="js/data/defaults.js"></script>
+<script src="js/data/normalize.js"></script>
+<script src="js/data/state.js"></script>
+<script src="js/data/marks.js"></script>
+<script src="js/data/notes.js"></script>
+<script src="js/data/dafyomi.js"></script>
+<script src="js/data/goal.js"></script>
+<script src="js/data/periods.js"></script>
+<script src="js/data/backup.js"></script>
+<script src="js/ui/toast.js"></script>
+<script src="js/ui/theme.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/ui/sheets.js"></script>
+<script src="js/views/parts.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/shas.js"></script>
+<script src="js/views/masechet.js"></script>
+<script src="js/views/notes.js"></script>
+<script src="js/views/stats.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/sheets/daf.js"></script>
+<script src="js/sheets/range.js"></script>
+<script src="js/sheets/goal.js"></script>
+<script src="js/sheets/reminder.js"></script>
+<script src="js/sheets/moment.js"></script>
+<script src="js/sheets/pick.js"></script>
+<script src="js/sheets/welcome.js"></script>
+<script src="js/sheets/import.js"></script>
+<script src="js/sheets/feedback.js"></script>
+<script src="js/sheets/update.js"></script>
+<script src="js/sheets/share-app.js"></script>
+<script src="js/features/updates.js"></script>
+<script src="js/features/feedback-send.js"></script>
+<script src="js/features/share-app.js"></script>
+<script src="js/features/reminders.js"></script>
+<script src="js/features/siyum-image.js"></script>
+<script src="js/actions/nav.js"></script>
+<script src="js/actions/learn.js"></script>
+<script src="js/actions/goal.js"></script>
+<script src="js/actions/settings.js"></script>
+<script src="js/actions/feedback.js"></script>
+<script src="js/features/web-share.js"></script>
+<script src="js/features/web-app.js"></script>
+<script src="js/features/install-ios.js"></script>
+<script src="js/app/events.js"></script>
+<script src="js/app/start.js"></script>
+</body>
+</html>
